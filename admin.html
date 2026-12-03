@@ -328,6 +328,37 @@ table.stl{width:100%;border-collapse:collapse;font-size:.88rem}.stl th,.stl td{p
 .feein{width:52px;padding:.3em .4em;border:1px solid var(--line);border-radius:6px;text-align:right;font:inherit;font-size:.85rem}
 
 /* keepall */body{word-break:keep-all;overflow-wrap:break-word}
+
+/* ===== 객실판 달력형 ===== */
+.bc-title{font-family:var(--serif);font-size:1.25rem;margin:0 6px}
+.bc-wrap{overflow-x:auto}
+.bc{display:grid;grid-template-columns:repeat(7,minmax(132px,1fr));gap:6px;min-width:940px}
+.bc-wd{text-align:center;font-weight:700;font-size:.9rem;padding:6px 0;color:var(--sub)}
+.bc-wd.sun{color:#c0392b}.bc-wd.sat{color:#2c5fae}
+.bc-day{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.bc-day.empty{background:transparent;border:0}
+.bc-day.today{border:2px solid var(--clay);box-shadow:0 0 0 3px color-mix(in srgb,var(--clay) 15%,transparent)}
+.bc-day.past{opacity:.6}
+.bc-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bc-n{font-size:1.15rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bc-n.sun{color:#c0392b}.bc-n.sat{color:#2c5fae}
+.bc-hol{font-size:.7rem;color:#c0392b;font-weight:700}
+.bc-ovr{font-size:.7rem;background:#fbe1cc;color:#b4541a;border-radius:4px;padding:0 4px;font-weight:700}
+.bc-free{margin-left:auto;font-size:.78rem;font-weight:700;color:var(--moss)}
+.bc-free.full{color:#c0392b}
+.bc-rs{display:flex;flex-direction:column;gap:3px}
+.bc-r{display:flex;gap:6px;align-items:baseline;font-size:.82rem;line-height:1.35;padding:3px 6px;border-radius:6px;cursor:pointer;white-space:nowrap;overflow:hidden}
+.bc-r b{flex:none;min-width:38px}
+.bc-r span{overflow:hidden;text-overflow:ellipsis}
+.bc-r i{font-style:normal;opacity:.55;margin-right:2px}
+.bc-r.con{background:var(--con-bg);color:var(--con)}
+.bc-r.req{background:var(--req-bg);color:var(--req);outline:1px dashed color-mix(in srgb,var(--req) 45%,transparent);outline-offset:-1px}
+.bc-r.blk{background:var(--line2);color:var(--sub)}
+.bc-r.free{color:var(--faint)}
+.bc-r.free:hover{background:#eef4e8;color:var(--moss)}
+.bc-plus{opacity:0}.bc-r.free:hover .bc-plus{opacity:1}
+.bc-key{display:inline-block;padding:.15em .6em;border-radius:6px;font-weight:700}
+.bc-key.con{background:var(--con-bg);color:var(--con)}.bc-key.req{background:var(--req-bg);color:var(--req)}.bc-key.blk{background:var(--line2);color:var(--sub)}.bc-key.free{border:1px solid var(--line);color:var(--faint)}
 </style>
 </head>
 <body>
@@ -572,11 +603,12 @@ window.mealPreview=async function(){const box=el('mealPrevBox');box.innerHTML='<
 
 
 /* ===== 객실판: 객실 × 날짜 ===== */
-let BSTART=null,BDAYS=14;
+let BSTART=null,BDAYS=14,BMODE='cal',BMON=null;
 function addD(iso,n){const d=new Date(iso+'T00:00');d.setDate(d.getDate()+n);return isoD(d);}
 function holSet(){return new Set(((CFG&&CFG.holidays)||[]).map(h=>String(h.d).slice(0,10)));}
 function ovrOn(rid,iso){const L=((CFG&&CFG.overrides)||[]).filter(o=>iso>=o.d_from&&iso<=o.d_to&&(!o.room_id||o.room_id===rid));L.sort((a,b)=>(a.room_id?0:1)-(b.room_id?0:1)||b.id-a.id);return L[0]||null;}
 function renderBoard(){
+  if(BMODE==='cal')return renderBoardCal();
   if(!BSTART)BSTART=isoD(new Date());
   const rooms=((CFG&&CFG.rooms)||[]).filter(x=>x.active!==false),hol=holSet(),T=isoD(new Date());
   const days=[];for(let i=0;i<BDAYS;i++)days.push(addD(BSTART,i));
@@ -602,7 +634,7 @@ function renderBoard(){
       <button class="mini" onclick="BSTART=isoD(new Date());renderBoard()">오늘</button>
       <button class="mini" onclick="BSTART=addD(BSTART,7);renderBoard()">1주 ▶</button>
       <input type="date" value="${BSTART}" onchange="BSTART=this.value||BSTART;renderBoard()" class="bd-date">
-      <span class="bd-seg"><button class="mini ${BDAYS===14?'pri':''}" onclick="BDAYS=14;renderBoard()">2주</button><button class="mini ${BDAYS===31?'pri':''}" onclick="BDAYS=31;renderBoard()">한 달</button></span>
+      <span class="bd-seg"><button class="mini" onclick="BMODE='cal';renderBoard()">달력으로 보기</button><button class="mini ${BDAYS===14?'pri':''}" onclick="BDAYS=14;renderBoard()">2주 표</button><button class="mini ${BDAYS===31?'pri':''}" onclick="BDAYS=31;renderBoard()">한 달 표</button></span>
       <span class="bd-occ">이 기간 객실 가동률 <b>${occ}%</b></span>
     </div>
     <div class="bd-legend"><span class="bd-bar con">확정</span><span class="bd-bar req">입금대기</span><span class="bd-bar blk">판매중지</span><span><i class="bd-sp"></i> 특별 요금 날</span><span>빈칸을 누르면 수기 예약·판매중지</span></div>
@@ -611,6 +643,44 @@ function renderBoard(){
       <tbody>${rowsHTML}</tbody>
       <tfoot><tr><th class="bd-room">남은 방</th>${freeByDay.map((n,i)=>`<td class="bd-left${n===0?' full':''}">${n===0?'만실':n}</td>`).join('')}</tr></tfoot>
     </table></div>`;
+}
+
+/* ===== 객실판: 달력형(한 달, 큰 칸) ===== */
+function renderBoardCal(){
+  const now=new Date();if(!BMON)BMON=isoD(new Date(now.getFullYear(),now.getMonth(),1)).slice(0,7);
+  const [Y,M]=BMON.split('-').map(Number);const first=new Date(Y,M-1,1),last=new Date(Y,M,0).getDate();
+  const rooms=((CFG&&CFG.rooms)||[]).filter(x=>x.active!==false),hol=holSet(),T=isoD(now);
+  const live=ALL.filter(r=>r.status!=='cancelled');
+  let booked=0;const cells=[];
+  for(let i=0;i<first.getDay();i++)cells.push('<div class="bc-day empty"></div>');
+  for(let dn=1;dn<=last;dn++){const d=isoD(new Date(Y,M-1,dn)),w=new Date(Y,M-1,dn).getDay();
+    const o=((CFG&&CFG.overrides)||[]).find(v=>d>=v.d_from&&d<=v.d_to);let free=0;
+    const rows=rooms.map(rm=>{const r=live.find(x=>x.room_id===rm.id&&x.checkin<=d&&x.checkout>d);
+      if(!r){free++;return `<div class="bc-r free" onclick="event.stopPropagation();boardEmpty('${rm.id}','${d}')"><b>${rm.name}</b><span class="bc-plus">+</span></div>`;}
+      if(r.source!=='block')booked++;
+      const cls=r.source==='block'?'blk':r.status==='requested'?'req':'con';
+      const who=r.source==='block'?(r.memo||'판매중지'):(r.guest_name||'')+(r.guests?' '+r.guests+'명':'');
+      const start=r.checkin===d?'':'<i>↳</i>';
+      return `<div class="bc-r ${cls}" onclick="event.stopPropagation();openDetail(${r.id})" title="${fdate(r.checkin)}~${fdate(r.checkout)} ${who}"><b>${rm.name}</b><span>${start}${who}</span></div>`;}).join('');
+    cells.push(`<div class="bc-day${d===T?' today':''}${d<T?' past':''}">
+      <div class="bc-h"><span class="bc-n${w===0||hol.has(d)?' sun':w===6?' sat':''}">${dn}</span>${hol.has(d)?'<span class="bc-hol">공휴일</span>':''}${o?'<span class="bc-ovr">'+(o.label||'특가')+'</span>':''}<span class="bc-free${free===0?' full':''}">${free===0?'만실':'빈방 '+free}</span></div>
+      <div class="bc-rs">${rows}</div></div>`);}
+  const occ=rooms.length?Math.round(booked/(rooms.length*last)*100):0;
+  const mv=k=>{const x=new Date(Y,M-1+k,1);return isoD(x).slice(0,7);};
+  el('viewBoard').innerHTML=`
+    <div class="bd-tools">
+      <button class="mini" onclick="BMON='${mv(-1)}';renderBoard()">◀ 지난달</button>
+      <b class="bc-title">${Y}년 ${M}월</b>
+      <button class="mini" onclick="BMON='${mv(1)}';renderBoard()">다음달 ▶</button>
+      <button class="mini" onclick="BMON=null;renderBoard()">이번 달</button>
+      <span class="bd-seg"><button class="mini pri">달력</button><button class="mini" onclick="BMODE='grid';BDAYS=14;renderBoard()">2주 표</button></span>
+      <span class="bd-occ">이 달 객실 가동률 <b>${occ}%</b></span>
+    </div>
+    <div class="bd-legend"><span class="bc-key con">확정</span><span class="bc-key req">입금대기</span><span class="bc-key blk">판매중지</span><span class="bc-key free">빈방 (누르면 수기 예약·판매중지)</span><span>↳ 전날부터 이어지는 숙박</span></div>
+    <div class="bc-wrap"><div class="bc">
+      ${['일','월','화','수','목','금','토'].map((x,i)=>'<div class="bc-wd'+(i===0?' sun':i===6?' sat':'')+'">'+x+'</div>').join('')}
+      ${cells.join('')}
+    </div></div>`;
 }
 window.boardEmpty=function(rid,d){
   el('modalHost').innerHTML=`<div class="ov" id="ov"><div class="modal" style="max-width:380px">

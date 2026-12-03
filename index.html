@@ -574,8 +574,8 @@ body.fall .no-fall{display:none}
       <a href="#rooms" class="btn btn-out" style="color:#fff;border-color:rgba(255,255,255,.5)">객실 둘러보기</a>
     </div>
     <div class="hero-meta">
-      <div class="no-fall"><b>6</b><span>객실 · 2가지 타입</span></div>
-      <div class="no-fall"><b>3~10</b><span>인 · 커플부터 대가족까지</span></div>
+      <div class="no-fall"><b>7</b><span>객실 · 2가지 타입</span></div>
+      <div class="no-fall"><b>3~14</b><span>인 · 커플부터 대가족까지</span></div>
       <div class="fall-only"><b>지금</b><span>가든 앞 단풍이 한창입니다</span></div>
       <div class="fall-only"><b>1관·2관</b><span>숙박 예약 때 식사 미리 예약</span></div>
       <div><b>13만원~</b><span>비수기 최저 요금</span></div>
@@ -627,7 +627,7 @@ body.fall .no-fall{display:none}
     </div>
 
     <div class="rtype">
-      <div class="rhead"><h3>편백</h3><span class="cap">기준 4~6인 · 최대 7~10인</span><span class="from">비수기 <b>140,000</b>원~</span></div>
+      <div class="rhead"><h3>편백</h3><span class="cap">기준 4~8인 · 최대 7~14인</span><span class="from">비수기 <b>140,000</b>원~</span></div>
       <p class="rdesc">편백나무로 마감한 넓은 실내. 대가족·단체 모임에 넉넉한 대표 객실입니다. 은은한 편백 향이 하루의 피로를 풀어줍니다.</p>
       <div class="gal">
         <img src="img/pyeonbaek-1.jpg" alt="편백 객실" loading="lazy">
@@ -636,7 +636,7 @@ body.fall .no-fall{display:none}
         <img src="img/pyeonbaek-4.jpg" alt="편백 객실" loading="lazy">
         <img src="img/pyeonbaek-5.jpg" alt="편백 객실" loading="lazy">
       </div>
-      <div class="rlist"><span><b>편백1</b> 6/10인</span><span><b>편백2</b> 6/10인</span><span><b>편백3</b> 5/8인</span><span><b>편백4</b> 4/7인</span></div>
+      <div class="rlist"><span><b>편백0</b> 8/14인 · 방 3개</span><span><b>편백1</b> 6/10인</span><span><b>편백2</b> 6/10인</span><span><b>편백3</b> 5/8인</span><span><b>편백4</b> 4/7인</span></div>
     </div>
 
     <div class="rtype">
@@ -655,6 +655,7 @@ body.fall .no-fall{display:none}
     <div style="margin-top:56px">
       <div class="rhead" style="margin-bottom:18px"><h3 style="font-size:1.5rem">전체 객실 한눈에</h3><span class="from" style="margin-left:auto;color:var(--sub);font-size:.9rem">비수기 주중 기준가</span></div>
       <div class="roomcards">
+        <div class="rc" data-room="py0"><img src="img/room-soon.jpg" alt="편백0" loading="lazy"><div class="b"><h4>편백0</h4><div class="m">편백 · 기준 8 / 최대 14인<br>방 3 · 거실 · 주방 · 화장실 1</div><div class="p">230,000<small>원~</small></div></div></div>
         <div class="rc" data-room="py1"><img src="img/pyeonbaek-1.jpg" alt="편백1" loading="lazy"><div class="b"><h4>편백1</h4><div class="m">편백 · 기준 6 / 최대 10인</div><div class="p">200,000<small>원~</small></div></div></div>
         <div class="rc" data-room="py2"><img src="img/pyeonbaek-2.jpg" alt="편백2" loading="lazy"><div class="b"><h4>편백2</h4><div class="m">편백 · 기준 6 / 최대 10인</div><div class="p">200,000<small>원~</small></div></div></div>
         <div class="rc" data-room="py3"><img src="img/pyeonbaek-3.jpg" alt="편백3" loading="lazy"><div class="b"><h4>편백3</h4><div class="m">편백 · 기준 5 / 최대 8인</div><div class="p">150,000<small>원~</small></div></div></div>
@@ -1131,9 +1132,10 @@ function renderOptions(){const w=el('optWrap');if(!w)return;if(!OPTIONS.length){
 function optTotal(){let t=0;OPTIONS.forEach(o=>{const q=SELOPT[o.id];if(q>0)t+=o.price*q;});return t;}
 function optPayload(){return Object.keys(SELOPT).filter(id=>SELOPT[id]>0).map(id=>({id:+id,qty:SELOPT[id]}));}
 function optLines(){return OPTIONS.filter(o=>SELOPT[o.id]>0).map(o=>`<div class="line"><span>${o.name.replace(' (현장 결제)','')} × ${SELOPT[o.id]}${o.meal?'명':''}</span><span>${o.price?won(o.price*SELOPT[o.id])+'원':'현장 결제'}</span></div>`).join('');}
-const ROOM_MAIN_F={py1:'pyeonbaek-1',py2:'pyeonbaek-2',py3:'pyeonbaek-3',py4:'pyeonbaek-4',hw5:'hwangto-1',hw6:'hwangto-2',dk1:'deck-1',dk2:'deck-2',dk3:'scene-2'};
+const ROOM_MAIN_F={py0:'room-soon',py1:'pyeonbaek-1',py2:'pyeonbaek-2',py3:'pyeonbaek-3',py4:'pyeonbaek-4',hw5:'hwangto-1',hw6:'hwangto-2',dk1:'deck-1',dk2:'deck-2',dk3:'scene-2'};
 // 방별 환경사진 세트(관리자 업로드 없을 때 기본 슬라이드)
 const ROOM_IMGS={
+  py0:['room-soon'],
   py1:['pyeonbaek-1','pyeonbaek-5','pyeonbaek-6','pyeonbaek-2'],
   py2:['pyeonbaek-2','pyeonbaek-6','pyeonbaek-5','pyeonbaek-1'],
   py3:['pyeonbaek-3','pyeonbaek-3b','pyeonbaek-3c'],
