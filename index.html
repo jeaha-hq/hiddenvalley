@@ -229,12 +229,6 @@ footer{background:#1f3629;color:#c7d4c0;padding:64px 0 34px;margin-top:24px}
 .review p{margin:6px 0 0;color:var(--ink);font-size:.92rem;line-height:1.5}
 @media(max-width:760px){.reviews{grid-template-columns:1fr}}
 /* faq */
-.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
-.faq summary{cursor:pointer;padding:16px 18px;font-weight:600;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";float:right;color:var(--moss);font-weight:700}
-.faq details[open] summary::after{content:"\2212"}
-.faq .a{padding:0 18px 16px;color:var(--sub);font-size:.93rem}
 .rc{position:relative}
 .rc-cnt{position:absolute;top:10px;right:10px;background:rgba(28,40,30,.72);color:#fff;font-size:.74rem;font-weight:600;padding:.2em .6em;border-radius:999px;backdrop-filter:blur(2px)}
 /* room preview carousel */
@@ -528,6 +522,97 @@ body.fall .no-fall{display:none}
 .insta-p{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .insta-p img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
 @media(max-width:760px){.insta{grid-template-columns:1fr;gap:10px}.insta-p{grid-template-columns:repeat(3,1fr)}.insta-p img:nth-child(n+4){display:none}.insta-t{padding:6px 6px 4px}}
+
+/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   사이트 색 변수에 연결. 사이트가 밝은 화면만 쓰므로 어두운 테마 값은 두지 않음 */
+.ux{--ux-page:var(--paper);--ux-surface:var(--panel);--ux-surface-2:var(--line2);--ux-surface-3:var(--line);
+  --ux-ink:var(--ink);--ux-ink-2:var(--sub);--ux-ink-3:var(--stone);--ux-line:var(--line);--ux-line-2:rgba(28,32,27,.17);
+  --ux-accent:var(--forest);--ux-accent-soft:rgba(31,90,61,.12);--ux-accent-ink:#FFFFFF;--ux-mint:var(--forest);
+  --ux-shadow:rgba(28,40,30,.14);--ux-shadow-strong:rgba(28,40,30,.3);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1)}
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:inherit;color:var(--ux-ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* Lucian UX/UI Prompt #424 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#424
+   FAQ 아코디언: 칸 너비를 섹션 폭에 맞추고 글자 크기만 사이트 본문에 맞춤 */
+.u424{position:relative;width:100%;color:var(--ux-ink)}
+.u424-ls{width:100%;margin:0;padding:6px;border-radius:20px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 20px 40px -26px var(--ux-shadow-strong);list-style:none}
+.u424-it+.u424-it{box-shadow:0 -1px 0 var(--ux-line)}
+.u424-q{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 12px 12px 16px;border:0;border-radius:14px;background:none;font-size:1rem;font-weight:650;letter-spacing:-.02em;line-height:1.45;color:var(--ux-ink);text-align:left;transition:background-color .2s}
+.u424-q:hover{background:var(--ux-surface-2)}
+.u424-q span{flex:1}
+.u424-q:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-2px}
+.u424-pm{position:relative;width:28px;height:28px;flex:none;border-radius:50%;background:var(--ux-surface-2);transition:background-color .3s,transform .5s var(--ux-spring)}
+.u424-q:hover .u424-pm{transform:scale(1.08)}
+.u424-pm::before,.u424-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.75px;margin:-.875px 0 0 -5px;border-radius:2px;background:var(--ux-ink);transition:transform .55s cubic-bezier(.3,1.6,.5,1),background-color .3s}
+.u424-pm::after{transform:rotate(90deg)}
+.u424-it.open .u424-pm{background:var(--ux-ink)}
+.u424-it.open .u424-pm::before,.u424-it.open .u424-pm::after{background:var(--ux-surface)}
+.u424-it.open .u424-pm::after{transform:rotate(180deg)}
+.u424-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.25,1,.35,1)}
+.u424-it.open .u424-a{grid-template-rows:1fr}
+.u424-a>div{min-height:0;overflow:hidden}
+.u424-a p{margin:0;padding:0 56px 18px 16px;font-size:.95rem;line-height:1.7;color:var(--ux-ink-2);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--ux-ease)}
+.u424-it.open .u424-a p{opacity:1;transform:none;transition:opacity .35s var(--ux-ease) .1s,transform .5s cubic-bezier(.3,1.4,.5,1) .08s}
+@media (max-width:720px){.u424-a p{padding-right:16px}}
+@media (prefers-reduced-motion:reduce){.u424-a,.u424-a p,.u424-pm::before,.u424-pm::after{transition:none!important}}
+
+/* Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008
+   복사 버튼 체크 전환: 명령어 칸 → 입금 계좌 칸, 탭 묶음은 뺌 */
+.u008{position:relative;width:100%;max-width:440px;margin-top:10px}
+.u008-box{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:8px 8px 8px 18px;border-radius:18px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line-2),0 18px 32px -24px var(--ux-shadow-strong);overflow:visible;transition:box-shadow .45s var(--ux-ease)}
+.u008-code{position:relative;flex:1;min-width:0;overflow:hidden;font-family:var(--sans);font-size:.98rem;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ux-ink)}
+.u008-code b{font-weight:700;color:var(--ux-ink)}
+.u008-code::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--ux-mint) 30%,transparent) 50%,transparent 80%);transform:translateX(-110%);pointer-events:none}
+.u008.is-copied .u008-code::after{animation:u008-sweep .7s var(--ux-ease)}
+@keyframes u008-sweep{to{transform:translateX(110%)}}
+.u008-btn{position:relative;flex:none;width:46px;height:46px;border:0;padding:0;border-radius:13px;background:var(--ux-surface-2);color:var(--ux-ink-2);display:grid;place-items:center;transition:background-color .35s var(--ux-ease),color .35s var(--ux-ease),transform .45s var(--ux-spring)}
+.u008-btn:hover{background:var(--ux-surface-3);color:var(--ux-ink)}
+.u008-btn:active{transform:scale(.88)}
+.u008-btn:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u008-btn svg{position:absolute;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s var(--ux-ease),transform .5s var(--ux-spring)}
+.u008-ok{opacity:0;transform:scale(.4) rotate(-30deg)}
+.u008-ok path{stroke-width:2.6;stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .4s var(--ux-ease) .1s}
+.u008.is-copied .u008-btn{background:var(--ux-mint);color:var(--ux-accent-ink)}
+.u008.is-copied .u008-cp{opacity:0;transform:scale(.4) rotate(30deg)}
+.u008.is-copied .u008-ok{opacity:1;transform:none}
+.u008.is-copied .u008-ok path{stroke-dashoffset:0}
+.u008.is-copied .u008-box{box-shadow:0 0 0 1.5px var(--ux-mint),0 0 0 6px color-mix(in srgb,var(--ux-mint) 16%,transparent),0 18px 32px -24px var(--ux-shadow-strong)}
+.u008-tip{position:absolute;right:-6px;top:-44px;padding:7px 12px;border-radius:10px;background:var(--ux-ink);color:var(--ux-page);font-size:13px;font-weight:650;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(8px) scale(.8);transform-origin:80% 100%;transition:opacity .25s var(--ux-ease),transform .5s var(--ux-spring)}
+.u008-tip::after{content:"";position:absolute;right:24px;bottom:-5px;width:10px;height:10px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.u008.is-copied .u008-tip{opacity:1;transform:none}
+@media (max-width:420px){.u008-tip{right:0}}
+
+/* Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450
+   맨 위로 + 상담 버튼: 화면 오른쪽 아래에 고정, 상담 창 대신 전화 걸기(휴대폰에서만) */
+.u450{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;transition:bottom .35s var(--ux-ease)}
+.u450>*{pointer-events:auto}
+body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
+.u450-top{position:relative;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ux-surface);color:var(--ux-ink);box-shadow:0 0 0 1px var(--ux-line),0 10px 22px -12px var(--ux-shadow-strong);overflow:hidden;transition:transform .5s var(--ux-spring),opacity .25s,visibility 0s}
+.u450-top:hover{transform:translateY(-2px)}
+.u450-top:active{transform:scale(.92)}
+.u450-top>*{grid-area:1/1}
+.u450-top svg.rg{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}
+.u450-top .rg circle{fill:none;stroke-width:2.5}
+.u450-top .rg .tr{stroke:var(--ux-line)}
+.u450-top .rg .pr{stroke:var(--ux-accent);stroke-linecap:round;stroke-dasharray:122.5;stroke-dashoffset:calc(122.5 * (1 - var(--p,0)));transition:stroke-dashoffset var(--pd,.8s) cubic-bezier(.4,0,.2,1)}
+.u450-top svg.ar{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.u450-top.is-fly svg.ar{animation:u450-fly .7s cubic-bezier(.5,0,.3,1)}
+@keyframes u450-fly{45%{transform:translateY(-30px);opacity:0}46%{transform:translateY(26px);opacity:0}}
+.u450-top.is-hide{transform:translateY(10px) scale(.6);opacity:0;visibility:hidden;transition:transform .35s var(--ux-ease),opacity .25s,visibility 0s .35s}
+.u450-fab{position:relative;width:56px;height:56px;border-radius:28px;background:var(--ux-accent);box-shadow:0 14px 28px -14px var(--ux-accent),0 0 0 0 var(--ux-line);overflow:hidden;transition:width .6s var(--ux-spring),height .6s var(--ux-spring),border-radius .45s var(--ux-ease),background .18s,box-shadow .35s}
+.u450-open{position:absolute;right:0;bottom:0;width:56px;height:56px;display:grid;place-items:center;padding:0;border:0;border-radius:28px;background:none;color:#FFFFFF;transition:opacity .2s,transform .45s var(--ux-spring),visibility 0s}
+.u450-open:hover svg{transform:rotate(-8deg) scale(1.08)}
+.u450-open:active{transform:scale(.9)}
+.u450-open svg{width:26px;height:26px;transition:transform .4s var(--ux-spring)}
+.u450-open svg path{fill:currentColor}
+.u450 a:focus-visible,.u450 button:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (min-width:721px){.u450-fab{display:none}}
 </style>
 </head>
 <body>
@@ -926,14 +1011,49 @@ body.fall .no-fall{display:none}
 <section id="faq" style="padding-top:24px">
   <div class="wrap">
     <div class="shead"><span class="klabel">FAQ</span><h2>자주 묻는 질문</h2></div>
-    <div class="faq">
-      <details><summary>입실·퇴실 시간은 어떻게 되나요?</summary><div class="a">입실 오후 3시(15:00), 퇴실 오전 11시입니다.</div></details>
-      <details><summary>바비큐·취사가 가능한가요?</summary><div class="a">개별 바비큐와 취사가 가능합니다. 숯·그릴 등 세부사항은 예약 시 문의해 주세요.</div></details>
-      <details><summary>반려동물 동반이 되나요?</summary><div class="a">죄송합니다. 반려동물 동반 입실은 불가합니다.</div></details>
-      <details><summary>펜션에서 식사도 할 수 있나요?</summary><div class="a">펜션과 같은 자리에 히든벨리 1관 샤브&amp;카페, 2관 갈비가 있습니다. 단, <b>매주 월요일은 식당·카페 모두 휴무</b>이니 일요일·월요일 숙박이시면 식사 계획을 미리 세워 주세요.</div></details>
-      <details><summary>주차는 가능한가요?</summary><div class="a">네, 주차 공간이 마련되어 있습니다.</div></details>
-      <details><summary>계곡이 가까운가요?</summary><div class="a">펜션 바로 앞에 원효계곡이 있어 물놀이와 산책을 즐기실 수 있습니다.</div></details>
-      <details><summary>결제·환불 규정은 어떻게 되나요?</summary><div class="a">무통장입금(<span class="js-acctline">농협 351-9781-9969-53, 예금주 한다연</span>)입니다. 예약 후 24시간 이내 취소 시 전액 환불되며, 이후에는 이용일 5일 전까지 전액 환불·이용일 5일 전부터는 결제금액의 50%가 차감됩니다.</div></details>
+    <!-- Lucian UX/UI Prompt #424 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#424 -->
+    <div class="ux u424">
+      <ul class="u424-ls">
+        <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>입실·퇴실 시간은 어떻게 되나요?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>입실 오후 3시(15:00), 퇴실 오전 11시입니다.</p></div></div></li>
+        <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>바비큐·취사가 가능한가요?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>개별 바비큐와 취사가 가능합니다. 숯·그릴 등 세부사항은 예약 시 문의해 주세요.</p></div></div></li>
+        <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>반려동물 동반이 되나요?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>죄송합니다. 반려동물 동반 입실은 불가합니다.</p></div></div></li>
+        <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>펜션에서 식사도 할 수 있나요?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>펜션과 같은 자리에 히든벨리 1관 샤브&amp;카페, 2관 갈비가 있습니다. 단, <b>매주 월요일은 식당·카페 모두 휴무</b>이니 일요일·월요일 숙박이시면 식사 계획을 미리 세워 주세요.</p></div></div></li>
+        <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>주차는 가능한가요?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>네, 주차 공간이 마련되어 있습니다.</p></div></div></li>
+        <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>계곡이 가까운가요?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>펜션 바로 앞에 원효계곡이 있어 물놀이와 산책을 즐기실 수 있습니다.</p></div></div></li>
+        <li class="u424-it"><button class="u424-q" type="button" aria-expanded="false"><span>결제·환불 규정은 어떻게 되나요?</span><i class="u424-pm" aria-hidden="true"></i></button><div class="u424-a" role="region"><div><p>무통장입금(<span class="js-acctline">농협 351-9781-9969-53, 예금주 한다연</span>)입니다. 예약 후 24시간 이내 취소 시 전액 환불되며, 이후에는 이용일 5일 전까지 전액 환불·이용일 5일 전부터는 결제금액의 50%가 차감됩니다.</p></div></div></li>
+      </ul>
+    </div>
+    <script>
+    (function () {
+      var root = document.currentScript.previousElementSibling;
+      var its = Array.prototype.slice.call(root.querySelectorAll('.u424-it'));
+      var qs = its.map(function (it) { return it.querySelector('.u424-q'); });
+      var uid = 'u424-' + Math.random().toString(36).slice(2, 7);
+      its.forEach(function (it, i) {
+        var a = it.querySelector('.u424-a');
+        qs[i].id = uid + '-q' + i; a.id = uid + '-a' + i;
+        qs[i].setAttribute('aria-controls', a.id); a.setAttribute('aria-labelledby', qs[i].id);
+        a.inert = true;
+      });
+      // 한 번에 하나만 열립니다
+      function toggle(i) {
+        its.forEach(function (it, k) {
+          var v = k === i && !it.classList.contains('open');
+          it.classList.toggle('open', v);
+          qs[k].setAttribute('aria-expanded', String(v));
+          it.querySelector('.u424-a').inert = !v;
+        });
+      }
+      qs.forEach(function (q, i) {
+        q.addEventListener('click', function () { toggle(i); });
+        q.addEventListener('keydown', function (e) {
+          var n = qs.length, to = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+          if (to === null) return;
+          e.preventDefault(); qs[(to + n) % n].focus();
+        });
+      });
+    })();
+    </script>
     </div>
   </div>
 </section>
@@ -947,7 +1067,7 @@ body.fall .no-fall{display:none}
         <dl>
           <dt>입실</dt><dd>오후 3:00 (15:00) 부터</dd>
           <dt>퇴실</dt><dd>오전 11:00 까지</dd>
-          <dt>결제</dt><dd>무통장입금 · <span class="js-acct"><span class="nw">농협 351-9781-9969-53</span> <span class="nw">(예금주 한다연)</span></span></dd>
+          <dt>결제</dt><dd>무통장입금<div class="js-copyacct"><span class="nw">농협 351-9781-9969-53</span> <span class="nw">(예금주 한다연)</span></div></dd>
           <dt>문의</dt><dd class="js-phone">010-3469-9780</dd>
         </dl>
         <h3 style="margin:24px 0 14px;font-size:1.05rem">이용 수칙</h3>
@@ -980,6 +1100,41 @@ body.fall .no-fall{display:none}
   </div>
 </section>
 
+<!-- Lucian UX/UI Prompt #450 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#450 -->
+<div class="ux u450">
+  <button type="button" class="u450-top is-hide" aria-label="맨 위로"><svg class="rg" viewBox="0 0 44 44" aria-hidden="true"><circle class="tr" cx="22" cy="22" r="19.5"/><circle class="pr" cx="22" cy="22" r="19.5"/></svg><svg class="ar" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 14.5V4M4.5 8 9 3.5 13.5 8"/></svg></button>
+  <div class="u450-fab">
+    <a class="u450-open js-tel" href="tel:01034699780" aria-label="펜션에 전화하기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7.6 3.4c.6-.2 1.3.1 1.6.7l1.7 3.6c.3.6.1 1.3-.4 1.7L9 10.5c1.1 2.5 3.1 4.6 5.6 5.7l1.2-1.5c.4-.5 1.1-.7 1.7-.4l3.6 1.7c.6.3.9 1 .7 1.6l-.8 2.6c-.3.9-1.1 1.5-2 1.5C10.7 21.7 4.3 15.3 4.3 7.2c0-.9.6-1.7 1.5-2l1.8-.8z"/></svg></a>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var top = root.querySelector('.u450-top');
+  var gen = 0, busy = false, tk = false;
+  function setP(v, ms) { top.style.setProperty('--pd', (ms || 800) + 'ms'); top.style.setProperty('--p', v.toFixed(3)); }
+  function later(fn, ms) { var g = gen; setTimeout(function () { if (root.isConnected && g === gen) fn(); }, ms); }
+  // 읽은 만큼의 링: 스크롤할 때마다 실제 읽은 비율로 채우고, 맨 위 근처에서는 버튼을 숨깁니다
+  function onScroll() {
+    tk = false; if (busy) return;
+    var h = document.documentElement.scrollHeight - innerHeight, y = window.scrollY;
+    setP(h > 0 ? Math.min(1, y / h) : 0, 120);
+    top.classList.toggle('is-hide', y < 600);
+  }
+  window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  // 맨 위로: 화살표가 위로 튀어 오르고 링이 풀린 뒤 버튼이 숨습니다
+  top.addEventListener('click', function () {
+    gen += 1; busy = true;
+    top.classList.remove('is-fly'); void top.offsetWidth; top.classList.add('is-fly');
+    setP(0, rm ? 1 : 700);
+    window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+    later(function () { top.classList.add('is-hide'); }, rm ? 300 : 850);
+    later(function () { top.classList.remove('is-fly'); busy = false; onScroll(); }, rm ? 1400 : 1950);
+  });
+})();
+</script>
 <footer>
   <div class="wrap footgrid">
     <div class="fcol brand-col">
@@ -1206,7 +1361,7 @@ async function calc(){rstatus.textContent='';const s=new Date(ci.value+'T00:00')
   if(room&&!rangeFree(room.id,ci.value,co.value)){const free=ROOMS.filter(r=>rangeFree(r.id,ci.value,co.value));lastQuote=null;bookBar();
     quote.innerHTML='<div class="line" style="color:var(--clay);font-weight:700">'+room.name+'은(는) 선택하신 날짜에 이미 예약이 있습니다.</div>'+(free.length?'<div class="line" style="color:var(--sub)">같은 날짜에 예약 가능한 객실</div><div class="altrooms">'+free.map(r=>'<button type="button" data-id="'+r.id+'">'+r.name+' · 최대 '+r.cap_max+'인</button>').join('')+'</div>':'<div class="line" style="color:var(--sub)">이 날짜는 전 객실이 마감되었습니다. 다른 날짜를 골라주세요.</div>');return;}
   var gv=parseInt(el('guests').value)||0;if(room&&room.cap_max&&gv>room.cap_max)gv=room.cap_max;if(gv<1)gv=1;if(!lastQuote)quote.innerHTML='<div class="line">요금 계산 중…</div>';try{const q=await api('quote',{room_id:sel.value,checkin:ci.value,checkout:co.value,guests:gv});if(q&&q.ok===false){quote.innerHTML='<div class="line" style="color:var(--clay)">'+(q.error||'예약할 수 없습니다.')+'</div>';lastQuote=null;return;}lastQuote=q;try{window.gsTrack&&gsTrack('quote',{room:sel.value});}catch(_){}const detail=(q.detail||[]).map(n=>`<div class="line"><span>${fmtd(n.date)} <span class="badge b-${n.season}">${SEASON_KO[n.season]}·${DAY_KO[n.daytype]}</span></span><span>${won(n.price)}원</span></div>`).join('');const ot=optTotal();const ec=q.extra_charge||0;const xq=await extraQuotes();const xt=xq.reduce((s,x)=>s+x.grand,0);const grand=q.total+ec+ot+xt;const ol=optLines()+(xq.length?'<div class="line" style="font-weight:600;margin-top:6px"><span>추가 객실</span><span></span></div>'+xq.map(x=>`<div class="line"><span>${x.name} · ${x.guests}인${x.extra?` (인원 추가 ${won(x.extra)}원 포함)`:''}</span><span>${won(x.grand)}원</span></div>`).join(''):'');const exLine=ec>0?`<div class="line"><span>인원 추가 <span style="color:var(--stone);font-size:.85em">(기준 ${q.cap_base}인 초과 ${q.extra_persons}명 × 1만원 × ${q.nights}박)</span></span><span>${won(ec)}원</span></div>`:'';BB.info=(room?room.name:'')+(EXTRA.length?' 외 '+EXTRA.length+'실':'')+' · '+q.nights+'박 · '+totalGuests()+'인';BB.total=grand;setTimeout(bookBar,0);quote.innerHTML=`<div class="line" style="color:var(--ink);font-weight:600"><span>${room?room.name:''} · ${q.nights}박</span><span>${gv}인 (기준 ${q.cap_base}/최대 ${q.cap_max})</span></div><div class="nights-detail">${detail}</div><div class="line" style="font-weight:600;margin-top:6px"><span>객실 요금</span><span>${won(q.total)}원</span></div>${exLine}${ol}<div class="total"><span>총 결제금액</span><b>${won(grand)}<small>원</small></b></div><div class="pay">무통장입금 · <b>${acctHTML()}</b><br>예약 신청 후 입금이 확인되면 <span class="nw">문자로 확정 안내드립니다.</span></div>`;}catch(e){quote.innerHTML='<div class="line" style="color:var(--clay)">요금을 불러오지 못했습니다.</div>';lastQuote=null;}}
-async function reserve(){const name=el('gname').value.trim(),phone=el('gphone').value.trim(),guests=parseInt(el('guests').value)||0;if(!lastQuote){rstatus.innerHTML='<span style="color:var(--clay)">날짜와 객실을 먼저 선택해 주세요.</span>';return;}if(!name||!phone){rstatus.innerHTML='<span style="color:var(--clay)">성함과 연락처를 입력해 주세요.</span>';return;}if(!el('agPriv').checked){rstatus.innerHTML='<span style="color:var(--clay)">개인정보 수집·이용(필수)에 동의해 주세요.</span>';return;}try{window.gsTrack&&gsTrack('reserve_click',{room:sel.value});}catch(_){}const b=el('reserveBtn');b.disabled=true;const o=b.textContent;b.textContent='신청 중…';try{const common={checkin:ci.value,checkout:co.value,guest_name:name,guest_phone:phone,options:optPayload(),agree_privacy:el('agPriv').checked,agree_marketing:el('agMkt').checked,acq_source:(window.gsSrc||'')};const roomsAll=[{room_id:sel.value,guests}].concat(EXTRA.map(x=>({room_id:x.id,guests:x.guests})));const r=EXTRA.length?await api('reserve_multi',Object.assign({rooms:roomsAll},common)):await api('reserve',Object.assign({room_id:sel.value,guests},common));if(r&&r.ok){try{window.gsTrack&&gsTrack('reserve_done',{room:sel.value,rooms:roomsAll.length});}catch(_){}roomsAll.forEach(x=>AVAIL.push({room_id:x.room_id,checkin:ci.value,checkout:co.value}));EXTRA.length=0;renderMulti();BB.done=true;bookBar();rstatus.innerHTML=`<span style="color:var(--forest);font-weight:600">예약 신청이 접수되었습니다! 총 ${won(r.total)}원 · 무통장입금(${acctStr()}) 확인 후 문자로 확정 안내드립니다. 문의 ${(GS_SET.phone||'010-3469-9780')}</span>`;b.textContent='신청 완료';}else{rstatus.innerHTML=`<span style="color:var(--clay)">${(r&&r.error)||'예약 신청에 실패했습니다.'}</span>`;b.disabled=false;b.textContent=o;}}catch(e){rstatus.innerHTML='<span style="color:var(--clay)">오류가 발생했습니다. 전화(010-3469-9780)로 문의해 주세요.</span>';b.disabled=false;b.textContent=o;}}
+async function reserve(){const name=el('gname').value.trim(),phone=el('gphone').value.trim(),guests=parseInt(el('guests').value)||0;if(!lastQuote){rstatus.innerHTML='<span style="color:var(--clay)">날짜와 객실을 먼저 선택해 주세요.</span>';return;}if(!name||!phone){rstatus.innerHTML='<span style="color:var(--clay)">성함과 연락처를 입력해 주세요.</span>';return;}if(!el('agPriv').checked){rstatus.innerHTML='<span style="color:var(--clay)">개인정보 수집·이용(필수)에 동의해 주세요.</span>';return;}try{window.gsTrack&&gsTrack('reserve_click',{room:sel.value});}catch(_){}const b=el('reserveBtn');b.disabled=true;const o=b.textContent;b.textContent='신청 중…';try{const common={checkin:ci.value,checkout:co.value,guest_name:name,guest_phone:phone,options:optPayload(),agree_privacy:el('agPriv').checked,agree_marketing:el('agMkt').checked,acq_source:(window.gsSrc||'')};const roomsAll=[{room_id:sel.value,guests}].concat(EXTRA.map(x=>({room_id:x.id,guests:x.guests})));const r=EXTRA.length?await api('reserve_multi',Object.assign({rooms:roomsAll},common)):await api('reserve',Object.assign({room_id:sel.value,guests},common));if(r&&r.ok){try{window.gsTrack&&gsTrack('reserve_done',{room:sel.value,rooms:roomsAll.length});}catch(_){}roomsAll.forEach(x=>AVAIL.push({room_id:x.room_id,checkin:ci.value,checkout:co.value}));EXTRA.length=0;renderMulti();BB.done=true;bookBar();rstatus.innerHTML=`<span style="color:var(--forest);font-weight:600">예약 신청이 접수되었습니다! 총 ${won(r.total)}원 · 무통장입금(${acctStr()}) 확인 후 문자로 확정 안내드립니다. 문의 ${(GS_SET.phone||'010-3469-9780')}</span><div class="js-copyacct"></div>`;hvCopyMount(rstatus.querySelector('.js-copyacct'));b.textContent='신청 완료';}else{rstatus.innerHTML=`<span style="color:var(--clay)">${(r&&r.error)||'예약 신청에 실패했습니다.'}</span>`;b.disabled=false;b.textContent=o;}}catch(e){rstatus.innerHTML='<span style="color:var(--clay)">오류가 발생했습니다. 전화(010-3469-9780)로 문의해 주세요.</span>';b.disabled=false;b.textContent=o;}}
 [sel,ci,co].forEach(x=>x.addEventListener('change',calc));
 var _gcalcT;el('guests').addEventListener('input',function(){clearTimeout(_gcalcT);_gcalcT=setTimeout(calc,450);});
 el('guests').addEventListener('change',function(){syncGuestCap();calc();});
@@ -1239,6 +1394,33 @@ loadRooms();loadOptions();loadSettings();loadAvail();
 let GS_SET={};
 function acctHTML(){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   return '<span class="nw">'+e(GS_SET.bank_name||'농협')+' '+e(GS_SET.bank_account||'351-9781-9969-53')+'</span> <span class="nw">(예금주 '+e(GS_SET.bank_holder||'한다연')+')</span>';}
+function hvCopyHTML(){return '<!-- Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 --><div class="ux u008"><div class="u008-box"><span class="u008-code">'+acctHTML()+'</span><button class="u008-btn" type="button" aria-label="입금 계좌번호 복사"><svg class="u008-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg><svg class="u008-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></button><span class="u008-tip" role="status"></span></div></div>';}
+/* Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008 */
+function hvCopyInit(root){
+  if(!root||root.dataset.on)return;root.dataset.on='1';
+  var btn = root.querySelector('.u008-btn');
+  var tip = root.querySelector('.u008-tip');
+  var t = 0;
+  tip.textContent = '';
+  // 계좌번호 숫자만 복사(은행 앱 붙여넣기용)
+  function text() { return String(GS_SET.bank_account || '351-9781-9969-53').replace(/[^0-9]/g, ''); }
+  // 실제 클립보드에 쓰고, 막힌 환경(일부 앱 안 브라우저)은 예전 방식으로 한 번 더 시도
+  function write(s) {
+    try { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s).catch(function () { old(s); }); } catch (e) { /* 무시 */ }
+    old(s); return Promise.resolve();
+  }
+  function old(s) { try { var ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-100px;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } catch (e) { /* 무시 */ } }
+  btn.addEventListener('click', function () {
+    write(text());
+    clearTimeout(t);
+    root.classList.remove('is-copied');
+    void root.offsetWidth;
+    root.classList.add('is-copied');
+    tip.textContent = '계좌번호 복사됨';
+    t = setTimeout(function () { if (root.isConnected) { root.classList.remove('is-copied'); tip.textContent = ''; } }, 1800);
+  });
+}
+function hvCopyMount(box){if(!box)return;box.innerHTML=hvCopyHTML();hvCopyInit(box.querySelector('.u008'));}
 function acctStr(){return `${GS_SET.bank_name||'농협'} ${GS_SET.bank_account||'351-9781-9969-53'} (예금주 ${GS_SET.bank_holder||'한다연'})`;}
 async function loadSettings(){try{GS_SET=await api('settings')||{};}catch(_){GS_SET={};}gsApplySettings();}
 function gsApplyBlogs(){
@@ -1268,8 +1450,10 @@ function gsApplySettings(){
     if(GS_SET.instagram)document.querySelectorAll('a.js-insta').forEach(a=>a.href=GS_SET.instagram);
     document.querySelectorAll('a.js-naver').forEach(a=>{if(GS_SET.naver_place){a.href=GS_SET.naver_place;a.style.display='';}else{a.style.display='none';}});
     document.querySelectorAll('.js-acct').forEach(e=>e.innerHTML=acctHTML());
+    document.querySelectorAll('.js-copyacct').forEach(hvCopyMount);
     document.querySelectorAll('.js-acctline').forEach(e=>e.textContent=`${GS_SET.bank_name||'농협'} ${GS_SET.bank_account||'351-9781-9969-53'}, 예금주 ${GS_SET.bank_holder||'한다연'}`);
     if(GS_SET.phone)document.querySelectorAll('.js-phone').forEach(e=>e.textContent=GS_SET.phone);
+    if(GS_SET.phone)document.querySelectorAll('.js-tel').forEach(e=>e.href='tel:'+String(GS_SET.phone).replace(/[^0-9]/g,''));
     if(GS_SET.video_url){var fr=document.getElementById('filmFrame');if(fr){var u=GS_SET.video_url,emb=u;var yt=u.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/);var dr=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);if(/\.mp4(\?|$)/i.test(u)){var fv=document.getElementById('filmVid');if(fv)fv.src=u;}else{if(yt)emb='https://www.youtube.com/embed/'+yt[1];else if(dr)emb='https://drive.google.com/file/d/'+dr[1]+'/preview';fr.innerHTML='<iframe src="'+emb.replace(/"/g,'')+'" allow="autoplay" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';}}}
   }catch(_){}
 }
