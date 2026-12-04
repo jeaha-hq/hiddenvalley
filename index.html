@@ -14,10 +14,7 @@
 <meta property="og:description" content="곡성 원효계곡을 품은 하룻밤. 실시간 예약 · 자고 그리고 먹고(히든벨리 샤브·갈비).">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/hero.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
 <style>
 :root{
   color-scheme:light;
@@ -613,6 +610,17 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 .u450-open svg path{fill:currentColor}
 .u450 a:focus-visible,.u450 button:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
 @media (min-width:721px){.u450-fab{display:none}}
+
+/* plain-1204: AI 티 빼기 — 흰 바탕·검은 글씨·초록 하나, 금색·크림색·붓글씨 글꼴 없음 */
+:root{--paper:#ffffff;--panel:#f6f7f7;--ink:#141614;--sub:#555a55;--stone:#8a8f8a;--line:#e3e5e3;--line2:#eff1ef;
+  --gold:#1f5a3d;--gold-l:#ffffff;--serif:var(--sans)}
+.shead h2,.hero h1,.hv h2,.card h3,.vtitle,h1,h2,h3,h4{font-family:var(--sans);font-weight:700;letter-spacing:-.02em}
+.btn-clay{background:var(--forest)}.btn-clay:hover{background:var(--forest-d)}
+.eyebrow{letter-spacing:.02em}
+.u424-ls{border-radius:10px;box-shadow:0 0 0 1px var(--ux-line)}
+.u424-q{border-radius:8px}
+.u008-box{border-radius:10px;box-shadow:0 0 0 1px var(--ux-line-2)}
+.u008-btn{border-radius:8px}
 </style>
 </head>
 <body>
@@ -620,13 +628,13 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 
 <header>
   <div class="wrap nav">
-    <a href="#" class="brand"><b>곡성 히든벨리 펜션</b><span class="sub"><em>Hidden Valley</em> · 구 원효계곡펜션</span></a>
+    <a href="#" class="brand"><b>곡성 히든벨리 펜션</b><span class="sub">구 원효계곡펜션</span></a>
     <nav class="menu">
       <a href="#intro">소개</a><a href="#rooms">객실</a><a href="#gallery">갤러리</a><a href="#around">주변</a>
       <a href="#book">실시간 예약</a><a href="#valley">히든벨리</a><a href="notice.html">공지사항</a><a href="#info">오시는 길</a>
     </nav>
     <div class="nav-cta">
-      <a class="tel" href="tel:01034699780" style="text-decoration:none">010-3469-9780<small>Reservation</small></a>
+      <a class="tel" href="tel:01034699780" style="text-decoration:none">010-3469-9780<small>예약 문의</small></a>
       <a href="#book" class="btn btn-fill">예약하기</a>
       <button class="navtog" id="navTog" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -650,10 +658,10 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 
 <div class="hero" id="hero">
   <div class="wrap">
-    <div class="eyebrow" style="font-size:1rem;letter-spacing:.08em"><span class="no-fall">곡성 섬진강 자락, 원효계곡</span><span class="fall-only">11월 · 곡성 단풍 시즌</span></div>
-    <h1 style="font-size:clamp(2.6rem,7.5vw,4.4rem);line-height:1.12;margin:.1em 0 .05em"><span class="no-fall">곡성 계곡을 품은 하룻밤</span><span class="fall-only">계곡에 단풍이 내려앉은 하룻밤</span></h1>
-    <p class="hero-brand" style="font-family:var(--serif);font-size:clamp(1.35rem,3.6vw,2rem);color:#fff;font-weight:700;margin:6px 0 2px">곡성 히든벨리 펜션 <span style="font-weight:400;color:#cfe0c6;font-size:.72em">(구 원효계곡펜션)</span></p>
-    <p style="font-size:clamp(1rem,2.3vw,1.18rem)"><span class="no-fall">맑은 원효계곡 물소리와 편백·황토의 온기. 도심을 벗어나 가장 깊은 쉼을 만나는 곡성 히든벨리 펜션.</span><span class="fall-only">붉게 물든 원효계곡 산책길과 편백·황토방의 따뜻한 온기. 저녁은 같은 자리 1관 샤브, 2관 갈비에서.</span></p>
+    <div class="eyebrow" style="font-size:1rem;letter-spacing:.08em"><span class="no-fall">전남 곡성 원효계곡</span><span class="fall-only">11월 · 곡성 단풍 시즌</span></div>
+    <h1 style="font-size:clamp(2.4rem,7vw,4rem);line-height:1.15;margin:.1em 0 .1em">곡성 히든벨리 펜션</h1>
+    <p class="hero-brand" style="font-size:clamp(1.05rem,2.6vw,1.3rem);color:#e9efe9;font-weight:500;margin:4px 0 2px">구 원효계곡펜션 · 편백 객실 5개, 한옥 황토방 2개</p>
+    <p style="font-size:clamp(1rem,2.3vw,1.15rem)">펜션 바로 앞이 원효계곡입니다. 같은 자리에 <span class="nw">1관 샤브·카페,</span> <span class="nw">2관 갈비가</span> 있어 식사까지 한곳에서 됩니다.</p>
     <div class="hero-cta">
       <a href="#book" class="btn btn-fill"><span class="no-fall">실시간 예약 &amp; 요금 확인</span><span class="fall-only">가을 주말 빈방 보기</span></a>
       <a href="#rooms" class="btn btn-out" style="color:#fff;border-color:rgba(255,255,255,.5)">객실 둘러보기</a>
@@ -670,7 +678,7 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 
 <section id="film" style="background:var(--forest-d);color:#fff">
   <div class="wrap" style="text-align:center">
-    <h2 style="color:#fff;margin:.1em 0 .3em">영상으로 먼저 보는 히든벨리</h2>
+    <h2 style="color:#fff;margin:.1em 0 .3em">펜션 영상</h2>
     <p style="color:#cfe0c6;max-width:640px;margin:0 auto 26px;font-size:1.05rem"><span style="display:inline-block;max-width:100%">단풍 든 원효계곡 숲길과 1관 샤브, 2관 갈비, 카페와 펜션까지.</span> <span style="display:inline-block;max-width:100%">한자리에 모인 히든벨리를 20초로 담았습니다.</span></p>
     <div id="filmFrame" style="position:relative;max-width:900px;margin:0 auto;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);background:#000">
       <video id="filmVid" src="video/hiddenvalley.mp4" poster="video/poster.jpg" muted loop playsinline controls preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
@@ -681,9 +689,8 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 <section id="intro">
   <div class="wrap">
     <div class="shead">
-      <span class="klabel">Why Hidden Valley</span>
-      <h2>계곡이 마당이 되는 곳</h2>
-      <p>펜션 바로 앞에 흐르는 맑은 원효계곡, 편백나무 향 가득한 객실과 한옥 황토방. 곡성 기차마을·섬진강 레일바이크·도깨비마을이 지척인 여행의 거점입니다.</p>
+      <h2>펜션 소개</h2>
+      <p>펜션 바로 앞에 원효계곡이 흐릅니다. 편백나무로 꾸민 객실 5개와 한옥 황토방 2개가 있고, 곡성 기차마을·섬진강 레일바이크·도깨비마을까지 차로 가깝습니다.</p>
     </div>
     <div class="iph">
       <img src="img/intro-1.jpg" alt="하늘에서 본 히든벨리 펜션 한옥 객실동" loading="lazy" width="1400" height="900">
@@ -691,10 +698,10 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
       <img src="img/hwangto-3.jpg" alt="한옥 황토방" loading="lazy">
     </div>
     <div class="feat">
-      <div><div class="n">01</div><h3>계곡 물놀이</h3><p>펜션 앞 맑은 원효계곡에서 여름엔 물놀이, 사계절 산책을.</p></div>
-      <div><div class="n">02</div><h3>편백·황토 힐링</h3><p>편백나무 향의 객실과 서까래 한옥 황토방에서의 깊은 잠.</p></div>
-      <div><div class="n">03</div><h3>바비큐 &amp; 취사</h3><p>가족·모임을 위한 개별 바비큐와 자유로운 취사 공간.</p></div>
-      <div><div class="n">04</div><h3>곡성 여행 거점</h3><p>기차마을·섬진강·천문대까지 차로 가까운 여행의 중심.</p></div>
+      <div><h3>계곡 물놀이</h3><p>펜션 바로 앞이 계곡입니다. 여름엔 물놀이, 다른 계절엔 산책하기 좋습니다.</p></div>
+      <div><h3>편백 객실·황토방</h3><p>편백나무로 마감한 객실 5개, 서까래가 있는 한옥 황토방 2개입니다.</p></div>
+      <div><h3>바비큐·취사</h3><p>객실에서 취사할 수 있고, 개별 바비큐(숯·석쇠 30,000원)를 신청할 수 있습니다.</p></div>
+      <div><h3>곡성 관광</h3><p>기차마을·레일바이크·섬진강 천문대까지 차로 가깝습니다.</p></div>
     </div>
     <div class="rlist" style="margin-top:20px">
       <span>계곡 바로 앞</span><span>개별 바비큐</span><span>취사 가능</span>
@@ -706,14 +713,13 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 <section id="rooms" style="background:var(--panel);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="shead">
-      <span class="klabel">Rooms</span>
-      <h2>두 가지 결의 방</h2>
-      <p>넉넉한 편백, 한옥의 정취 황토방. 인원과 취향에 맞춰 고르세요.</p>
+      <h2>객실 안내</h2>
+      <p>편백 객실 5개(최대 7~14인)와 한옥 황토방 2개(최대 6인)입니다. 인원에 맞춰 고르세요.</p>
     </div>
 
     <div class="rtype">
       <div class="rhead"><h3>편백</h3><span class="cap">기준 4~8인 · 최대 7~14인</span><span class="from">비수기 <b>140,000</b>원~</span></div>
-      <p class="rdesc">편백나무로 마감한 넓은 실내. 대가족·단체 모임에 넉넉한 대표 객실입니다. 은은한 편백 향이 하루의 피로를 풀어줍니다.</p>
+      <p class="rdesc">편백나무로 마감한 넓은 실내. 대가족·단체 모임에 넉넉한 대표 객실입니다. </p>
       <div class="gal">
         <img src="img/pyeonbaek-1.jpg" alt="편백 객실" loading="lazy">
         <img src="img/pyeonbaek-2.jpg" alt="편백 객실" loading="lazy">
@@ -756,8 +762,7 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 <section id="gallery">
   <div class="wrap">
     <div class="shead">
-      <span class="klabel">Gallery</span>
-      <h2>원효계곡의 사계</h2>
+      <h2>사진</h2>
       <p>펜션을 감싸는 맑은 계곡과 단풍 숲, 하늘에서 본 히든벨리.</p>
     </div>
     <div class="grid4">
@@ -780,8 +785,7 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 <section id="around" style="padding-top:24px">
   <div class="wrap">
     <div class="shead">
-      <span class="klabel">Around</span>
-      <h2>곡성, 놀거리가 가득</h2>
+      <h2>주변 관광지</h2>
       <p>펜션을 중심으로 곡성의 대표 명소가 가까이 모여 있습니다.</p>
     </div>
     <div class="feat">
@@ -795,12 +799,12 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 
 <section id="guide" style="padding-top:24px">
   <div class="wrap">
-    <div class="shead"><span class="klabel">How to book</span><h2>예약은 이렇게</h2></div>
+    <div class="shead"><h2>예약 방법</h2></div>
     <div class="steps">
-      <div class="stp"><div class="num">01</div><h4>날짜·객실 선택</h4><p>원하는 일정과 객실을 고르면 요금이 자동 계산됩니다.</p></div>
-      <div class="stp"><div class="num">02</div><h4>예약 신청</h4><p>성함·연락처·인원을 입력하고 신청합니다.</p></div>
-      <div class="stp"><div class="num">03</div><h4>무통장 입금</h4><p>안내된 계좌(농협)로 입금해 주세요.</p></div>
-      <div class="stp"><div class="num">04</div><h4>확정 문자</h4><p>입금이 확인되면 확정 문자를 보내드립니다.</p></div>
+      <div class="stp"><h4>날짜·객실 선택</h4><p>원하는 일정과 객실을 고르면 요금이 자동 계산됩니다.</p></div>
+      <div class="stp"><h4>예약 신청</h4><p>성함·연락처·인원을 입력하고 신청합니다.</p></div>
+      <div class="stp"><h4>무통장 입금</h4><p>안내된 계좌(농협)로 입금해 주세요.</p></div>
+      <div class="stp"><h4>확정 문자</h4><p>입금이 확인되면 확정 문자를 보내드립니다.</p></div>
     </div>
   </div>
 </section>
@@ -808,8 +812,8 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 <section id="book" style="background:var(--panel);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="bk-head">
-      <div class="eyebrow">실시간 예약</div>
-      <h2>날짜만 고르면 요금이 바로 나옵니다</h2>
+      
+      <h2>실시간 예약</h2>
       <p>시즌과 요일에 따라 자동으로 계산됩니다. 무통장입금이 확인되면 문자로 확정 안내를 드립니다.</p>
     </div>
     <div class="bk">
@@ -871,8 +875,8 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
     <div class="hv">
       <img src="img/valley-air.jpg" alt="" aria-hidden="true" loading="lazy">
       <div class="txt">
-        <div class="eyebrow">히든벨리 가든 · 자고, 먹고, 쉬고</div>
-        <h2>히든벨리에서 즐기는 곡성의 하루</h2>
+        
+        <h2>같은 자리 식당·카페</h2>
         <p>계곡을 품은 펜션에서 자고, 히든벨리 1관 샤브·카페와 2관 갈비에서 먹고. 하나의 브랜드로 완성하는 곡성 여행.</p>
         <div class="soon">숙박 예약 때 1관 샤브·2관 갈비 자리를 미리 잡아드립니다</div>
       </div>
@@ -967,7 +971,7 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 </div>
 <section id="reviews">
   <div class="wrap">
-    <div class="shead"><span class="klabel">Reviews</span><h2>다녀간 분들이 남긴 이야기</h2><p>네이버에 실제로 남겨주신 방문 후기 기준입니다.</p></div>
+    <div class="shead"><h2>이용 후기</h2><p>네이버에 실제로 남겨주신 방문 후기 기준입니다.</p></div>
     <div class="rv-grid">
       <div class="rv-score">
         <span class="n" id="rvVisitor">78</span><span class="l">네이버 방문자 리뷰</span>
@@ -1010,7 +1014,7 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 
 <section id="faq" style="padding-top:24px">
   <div class="wrap">
-    <div class="shead"><span class="klabel">FAQ</span><h2>자주 묻는 질문</h2></div>
+    <div class="shead"><h2>자주 묻는 질문</h2></div>
     <!-- Lucian UX/UI Prompt #424 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#424 -->
     <div class="ux u424">
       <ul class="u424-ls">
@@ -1060,7 +1064,7 @@ body:has(.bookbar.show) .u450{bottom:calc(88px + env(safe-area-inset-bottom))}
 
 <section id="info" style="padding-top:40px">
   <div class="wrap">
-    <div class="shead"><span class="klabel">Information</span><h2>이용 안내 &amp; 오시는 길</h2></div>
+    <div class="shead"><h2>이용 안내 &amp; 오시는 길</h2></div>
     <div class="info">
       <div class="card">
         <h3>이용 안내</h3>
